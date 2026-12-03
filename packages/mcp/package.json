@@ -1,0 +1,59 @@
+{
+  "name": "@crismo-io/mcp",
+  "version": "0.7.1",
+  "mcpName": "io.github.crismo-io/crismo-mcp",
+  "type": "module",
+  "publishConfig": {
+    "access": "public"
+  },
+  "description": "MCP server for Crismo Cloud — pure HTTP client for BPMN diagram management",
+  "license": "MIT",
+  "author": "Crismo GmbH <contact@crismo.io> (https://www.crismo.io)",
+  "homepage": "https://www.crismo.io/mcp",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/crismo-io/crismo-mcp.git",
+    "directory": "packages/mcp"
+  },
+  "bugs": {
+    "url": "https://github.com/crismo-io/crismo-mcp/issues"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "bpmn",
+    "process-modeling",
+    "crismo",
+    "ai-agents",
+    "claude"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "bin": {
+    "crismo-mcp": "./dist/bin/crismo-mcp.js"
+  },
+  "scripts": {
+    "build": "tsup",
+    "test": "vitest run --passWithNoTests",
+    "clean": "rm -rf dist",
+    "test:smoke": "node test/smoke-boot.mjs",
+    "test:e2e": "node test/e2e-latency.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.1"
+  },
+  "devDependencies": {
+    "@crismo/cloud": "workspace:*",
+    "@types/node": "^20.0.0",
+    "tsup": "^8.0.0",
+    "typescript": "^5.4.0",
+    "vitest": "^2.0.0",
+    "zod": "^4.6.7"
+  }
+}

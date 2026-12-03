@@ -1,0 +1,43 @@
+# Smithery deployment config for the Crismo MCP server (@crismo-io/mcp)
+# Docs: https://smithery.ai/docs
+#
+# stdio server: Smithery runs `crismo-mcp` (the published bin) and injects
+# credentials via env vars. The API key is tenant-scoped, so no tenant id is needed.
+
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    required:
+      - crismoApiKey
+    properties:
+      crismoApiKey:
+        type: string
+        title: Crismo API Key
+        description: >-
+          Your Crismo Cloud API key (format crismo_XXXX_...). Generated from your
+          workspace once API access is enabled (Enterprise plan).
+      environment:
+        type: string
+        title: Environment
+        enum:
+          - production
+          - staging
+        default: production
+        description: Which Crismo Cloud environment to target.
+      apiUrl:
+        type: string
+        title: API URL (optional)
+        description: >-
+          Override the API host. Leave empty to use the default for the selected
+          environment (production = https://api.crismo.io).
+  commandFunction: |-
+    (config) => ({
+      command: 'crismo-mcp',
+      args: [],
+      env: {
+        CRISMO_API_KEY: config.crismoApiKey,
+        CRISMO_ENVIRONMENT: config.environment || 'production',
+        ...(config.apiUrl ? { CRISMO_API_URL: config.apiUrl } : {}),
+      },
+    })

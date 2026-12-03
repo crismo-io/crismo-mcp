@@ -1,0 +1,26 @@
+{
+  "name": "@crismo/cloud",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Crismo Cloud HTTP client, credential storage, and API types (internal; bundled into @crismo-io/cli and @crismo-io/mcp, never published)",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "scripts": {
+    "build": "tsup",
+    "test": "vitest run",
+    "clean": "rm -rf dist"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "tsup": "^8.0.0",
+    "typescript": "^5.4.0",
+    "vitest": "^2.0.0"
+  }
+}

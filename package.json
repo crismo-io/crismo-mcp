@@ -1,0 +1,32 @@
+{
+  "name": "crismo-mcp-workspace",
+  "private": true,
+  "type": "module",
+  "description": "Crismo MCP server and CLI",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/crismo-io/crismo-mcp.git"
+  },
+  "packageManager": "pnpm@10.33.0",
+  "scripts": {
+    "build": "turbo run build",
+    "test": "turbo run test",
+    "clean": "turbo run clean"
+  },
+  "devDependencies": {
+    "turbo": "^2.0.0"
+  },
+  "pnpm": {
+    "overrides": {
+      "fast-uri": "^3.1.9",
+      "ip-address": "^10.7.4",
+      "proxy-addr": "^2.0.8"
+    },
+    "auditConfig": {
+      "ignoreGhsas": [
+        "GHSA-27r3-jxmh-p828"
+      ]
+    }
+  }
+}

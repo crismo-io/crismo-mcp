@@ -1,0 +1,53 @@
+{
+  "name": "@crismo-io/cli",
+  "version": "0.5.2",
+  "type": "module",
+  "description": "Crismo CLI — manage Crismo Cloud BPMN diagrams, value chains, dictionaries, attributes, sharing and milestones from the terminal",
+  "license": "MIT",
+  "author": "Crismo GmbH <contact@crismo.io> (https://www.crismo.io)",
+  "homepage": "https://www.crismo.io/docs/cli",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/crismo-io/crismo-mcp.git",
+    "directory": "packages/cli"
+  },
+  "bugs": {
+    "url": "https://github.com/crismo-io/crismo-mcp/issues"
+  },
+  "keywords": [
+    "bpmn",
+    "process-modeling",
+    "crismo",
+    "cli",
+    "bpmn-cli"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "crismo": "./dist/bin/crismo.js"
+  },
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "scripts": {
+    "build": "tsup",
+    "test": "vitest run",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "commander": "^12.1.0"
+  },
+  "devDependencies": {
+    "@crismo/cloud": "workspace:*",
+    "@types/node": "^20.0.0",
+    "tsup": "^8.0.0",
+    "typescript": "^5.4.0",
+    "vitest": "^2.0.0"
+  }
+}

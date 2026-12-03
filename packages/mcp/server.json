@@ -1,0 +1,36 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.crismo-io/crismo-mcp",
+  "title": "Crismo",
+  "description": "Read and edit BPMN process models, value chains and dictionaries in Crismo from any AI agent.",
+  "websiteUrl": "https://www.crismo.io/mcp",
+  "repository": {
+    "url": "https://github.com/crismo-io/crismo-mcp",
+    "source": "github",
+    "subfolder": "packages/mcp"
+  },
+  "version": "0.8.2",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@crismo-io/mcp",
+      "version": "0.8.2",
+      "transport": { "type": "stdio" },
+      "environmentVariables": [
+        {
+          "name": "CRISMO_API_KEY",
+          "description": "Crismo API key (format crismo_XXXX_...), created in Crismo under Settings > API keys.",
+          "isRequired": true,
+          "isSecret": true,
+          "format": "string"
+        },
+        {
+          "name": "CRISMO_TELEMETRY",
+          "description": "Set to 0 to turn off error reporting.",
+          "isRequired": false,
+          "format": "string"
+        }
+      ]
+    }
+  ]
+}
